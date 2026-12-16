@@ -80,7 +80,7 @@ h1 em, h2 em { font-weight: 400; }
 .text-link { font-size: .67rem; color: #d8c5a8; transition: color .2s; }
 .text-link:hover { color: var(--honey); }
 .text-link span { padding-left: .35rem; color: var(--honey); }
-.presentation-section { position: relative; min-height: 80svh; padding: clamp(2rem, 4vw, 3.25rem) var(--gutter) clamp(3.5rem, 7vw, 6rem); color: var(--cream); background-color: var(--deep); background-image: linear-gradient(115deg, rgb(59 36 20 / 43%), rgb(59 36 20 / 50%)), url("assets/presentation-background.jpg"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.presentation-section { position: relative; min-height: 80svh; padding: clamp(2rem, 4vw, 3.25rem) var(--gutter) clamp(3.5rem, 7vw, 6rem); color: var(--cream); background-color: var(--deep); background-image: linear-gradient(115deg, rgb(59 36 20 / 43%), rgb(59 36 20 / 50%)), url("assets/presentation-background-square.png"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .presentation-inner { width: min(100%, 1440px); margin: 0 auto; }
 .presentation-layout { display: grid; gap: clamp(2rem, 4vw, 3.5rem); padding: clamp(1.5rem, 2.5vw, 2.5rem) 0 0; }
 .presentation-intro { max-width: 54rem; }
