@@ -61,7 +61,8 @@ document.addEventListener('keydown', (event) => {
 
 const fadeInItems = document.querySelectorAll('.fade-in');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const showFadeIn = (element) => {
+const showFadeIn = (element, delay) => {
+  if (Number.isFinite(delay)) element.style.setProperty('--fade-in-delay', `${delay}ms`);
   const finishFadeIn = (event) => {
     if (event.target !== element || event.animationName !== 'fade-in-motion') return;
     element.classList.add('fade-in-done');
@@ -73,9 +74,18 @@ const showFadeIn = (element) => {
 
 if ('IntersectionObserver' in window && !reduceMotion) {
   const fadeInObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      showFadeIn(entry.target);
+    const visibleEntries = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => {
+        const position = a.target.compareDocumentPosition(b.target);
+        if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+        if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+        return 0;
+      });
+    let frameRevealIndex = 0;
+    visibleEntries.forEach((entry) => {
+      const isHomeFrame = entry.target.classList.contains('home-frame');
+      showFadeIn(entry.target, isHomeFrame ? frameRevealIndex++ * 110 : undefined);
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.05 });

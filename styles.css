@@ -283,7 +283,7 @@ h1 em, h2 em { font-weight: 400; }
 .footer-year { color: #a99270; font-size: .55rem; letter-spacing: .11em; text-transform: uppercase; }
 
 .fade-in { opacity: 0; transform: translateY(75px); }
-.fade-in.show { animation: fade-in-motion 250ms ease forwards; animation-timing-function: ease !important; }
+.fade-in.show { animation: fade-in-motion var(--fade-in-duration, 250ms) ease var(--fade-in-delay, 0ms) forwards; animation-timing-function: ease !important; }
 .fade-in.show.fade-in-done { animation: none; opacity: 1; transform: translateY(0); }
 @keyframes fade-in-motion {
   0% { opacity: 0; transform: translateY(75px); }
@@ -295,6 +295,14 @@ h1 em, h2 em { font-weight: 400; }
 .presentation-card-grid .presentation-preview-card:nth-child(1) { animation-delay: .08s; }
 .presentation-card-grid .presentation-preview-card:nth-child(2) { animation-delay: .16s; }
 .presentation-card-grid .presentation-preview-card:nth-child(3) { animation-delay: .24s; }
+.home-intro-title.fade-in { --fade-in-duration: 850ms; }
+.home-intro-actions.fade-in { --fade-in-duration: 750ms; --fade-in-delay: 160ms; }
+.home-intro-outline.fade-in { --fade-in-duration: 800ms; --fade-in-delay: 320ms; }
+.home-intro-feature.fade-in { --fade-in-duration: 750ms; --fade-in-delay: 480ms; }
+.home-gallery-heading.fade-in, .home-gallery-footnote.fade-in { --fade-in-duration: 650ms; }
+.home-frame.fade-in.show { --fade-in-duration: 650ms; }
+.frame.fade-in.show.fade-in-done:hover, .frame.fade-in.show.fade-in-done:focus-visible { transform: translateY(-5px); }
+.hero-essay-feature.fade-in.show.fade-in-done:hover, .hero-essay-feature.fade-in.show.fade-in-done:focus-visible { transform: translateY(-4px); }
 @media (prefers-reduced-motion: reduce) {
   .presentation-carousel-viewport { scroll-behavior: auto; }
   .presentation-carousel-button { transition: none; }
