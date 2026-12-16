@@ -96,8 +96,8 @@ h1 em, h2 em { font-weight: 400; }
 .presentation-carousel-viewport::-webkit-scrollbar-track { background: rgb(59 36 20 / 35%); border-radius: 999px; }
 .presentation-carousel-viewport::-webkit-scrollbar-thumb { background: rgb(243 203 99 / 65%); border-radius: 999px; }
 .presentation-carousel-viewport:focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
-.presentation-card-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: start; gap: 0; width: 100%; }
-.presentation-preview-card { display: block; width: min(100%, 64rem); max-width: 64rem; justify-self: center; overflow: hidden; border-radius: 0; color: #24201c; background: var(--brown); box-shadow: 0 22px 55px rgb(0 0 0 / 32%); transition: transform .25s ease, box-shadow .25s ease; scroll-snap-align: center; scroll-snap-stop: always; }
+.presentation-card-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: start; gap: clamp(.75rem, 2vw, 1.25rem); width: 100%; }
+.presentation-preview-card { display: block; width: min(calc(100% - 1.25rem), 64rem); max-width: 64rem; justify-self: center; overflow: hidden; border-radius: 0; color: #24201c; background: var(--brown); box-shadow: 0 22px 55px rgb(0 0 0 / 32%); transition: transform .25s ease, box-shadow .25s ease; scroll-snap-align: center; scroll-snap-stop: always; }
 .presentation-preview-card:hover, .presentation-preview-card:focus-visible { transform: translateY(-6px); box-shadow: 0 30px 65px rgb(0 0 0 / 42%), 0 0 0 2px var(--honey); }
 .presentation-preview-card:focus-visible { outline: 2px solid var(--honey); outline-offset: 4px; }
 .presentation-preview-visual { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--brown); }
@@ -342,8 +342,8 @@ h1 em, h2 em { font-weight: 400; }
   .hero-note { margin-top: 2rem; }
   .presentation-section { min-height: 0; padding-top: 2.25rem; }
   .presentation-layout { gap: 2rem; padding: 1rem 0 1rem; }
-  .presentation-card-grid { grid-auto-columns: 100%; }
-  .presentation-preview-card { width: 100%; }
+  .presentation-card-grid { grid-auto-columns: 100%; gap: .85rem; }
+  .presentation-preview-card { width: calc(100% - 1rem); }
   .presentation-intro h2 { max-width: none; font-size: clamp(1.5rem, 7.3vw, 4.8rem); white-space: nowrap; }
   .frame-grid { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(130px, 27vw)); gap: .6rem; }
   .frame-grid .frame:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
