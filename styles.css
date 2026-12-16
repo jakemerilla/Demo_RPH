@@ -282,11 +282,11 @@ h1 em, h2 em { font-weight: 400; }
 .site-footer p span { color: #a99270; font: 400 .58rem var(--sans); letter-spacing: .04em; }
 .footer-year { color: #a99270; font-size: .55rem; letter-spacing: .11em; text-transform: uppercase; }
 
-.fade-in { opacity: 0; transform: translateY(75px); }
+.fade-in { opacity: 0; transform: translateY(50px); }
 .fade-in.show { animation: fade-in-motion var(--fade-in-duration, 250ms) ease var(--fade-in-delay, 0ms) forwards; animation-timing-function: ease !important; }
 .fade-in.show.fade-in-done { animation: none; opacity: 1; transform: translateY(0); }
 @keyframes fade-in-motion {
-  0% { opacity: 0; transform: translateY(75px); }
+  0% { opacity: 0; transform: translateY(50px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 .presentation-preview-card.fade-in { transition: transform .45s cubic-bezier(.2,.65,.3,1), box-shadow .25s ease; }
