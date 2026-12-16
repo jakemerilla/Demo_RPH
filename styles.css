@@ -93,11 +93,14 @@ h1 em, h2 em { font-weight: 400; }
 .presentation-preview-card:focus-visible { outline: 2px solid var(--honey); outline-offset: 4px; }
 .presentation-preview-visual { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--brown); }
 .presentation-preview-visual > img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 43%; transition: transform .45s ease; }
+.presentation-preview-visual > img.presentation-cover-contain { object-fit: contain; object-position: center; background: #f5ecd7; }
+.presentation-group-label { justify-self: start; display: inline-block; padding: .22rem .5rem; border: 1px solid rgb(134 97 14 / 50%); border-radius: 999px; color: var(--cream); background: var(--brown); font: 600 .64rem/1.3 var(--sans); letter-spacing: .04em; }
 .presentation-preview-card:hover .presentation-preview-visual > img, .presentation-preview-card:focus-visible .presentation-preview-visual > img { transform: scale(1.045); }
 .presentation-preview-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(59 36 20 / 78%), rgb(59 36 20 / 12%)), linear-gradient(0deg, rgb(42 25 13 / 48%), transparent 72%); }
 .presentation-preview-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .65rem; padding: clamp(.9rem, 3vw, 1.3rem); color: #fff5e3; }
 .presentation-preview-tag { display: inline-block; padding: .22rem .5rem; border: 1px solid rgb(243 203 99 / 70%); border-radius: 999px; color: var(--cream); background: rgb(134 97 14 / 83%); font: 600 .47rem/1.3 var(--sans); letter-spacing: .04em; }
 .presentation-preview-overlay strong { max-width: 13ch; font: italic 400 clamp(1.05rem, 2.7vw, 1.7rem)/1.05 var(--serif); text-shadow: 0 2px 8px rgb(0 0 0 / 50%); }
+.presentation-preview-card--long-title .presentation-preview-overlay strong { max-width: 19ch; font-size: clamp(.95rem, 2.2vw, 1.35rem); line-height: 1.08; }
 .presentation-preview-details { min-height: 6.5rem; display: grid; align-content: center; gap: .28rem; padding: .85rem 1rem 1rem; }
 .presentation-preview-details > strong { font: 700 .85rem/1.3 var(--sans); letter-spacing: .04em; }
 .presentation-preview-details > span:not(.presentation-preview-link) { color: #595959; font: 400 .76rem/1.4 var(--sans); }
