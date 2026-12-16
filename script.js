@@ -37,6 +37,13 @@ window.RPH_CLEAN_ESSAY_TEXT = (text, essay = {}) => {
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.primary-nav');
 const navLinks = [...document.querySelectorAll('.nav-link')];
+let requestedNavLink = null;
+let navSettleTimer;
+const releaseNavSelection = () => {
+  window.clearTimeout(navSettleTimer);
+  requestedNavLink = null;
+  updateActiveNavLink();
+};
 const useTapPreviews = () => window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches;
 
 // Touch screens have no persistent hover. Give previews a dismissible, keyboard
@@ -104,7 +111,15 @@ menuButton.addEventListener('click', () => {
 });
 
 navLinks.forEach((link) => {
-  link.addEventListener('click', () => setMenu(false));
+  link.addEventListener('click', () => {
+    setMenu(false);
+    if (link.origin === window.location.origin && link.pathname === window.location.pathname && link.hash) {
+      requestedNavLink = link;
+      setActiveNavLink(link);
+      window.clearTimeout(navSettleTimer);
+      navSettleTimer = window.setTimeout(releaseNavSelection, 250);
+    }
+  });
 });
 
 window.addEventListener('resize', () => {
@@ -268,8 +283,10 @@ const pageSections = [...document.querySelectorAll('main section[id], #about[id]
 const aboutLink = navLinks.find((link) => link.hash === '#about');
 const moveNavHighlight = (link) => {
   if (!nav || !link) return;
-  nav.style.setProperty('--nav-highlight-x', `${link.offsetLeft}px`);
-  nav.style.setProperty('--nav-highlight-width', `${link.offsetWidth}px`);
+  const scale = Number.parseFloat(getComputedStyle(nav).getPropertyValue('--nav-active-scale')) || 1;
+  const width = link.offsetWidth;
+  nav.style.setProperty('--nav-highlight-x', `${link.offsetLeft - width * (scale - 1) / 2}px`);
+  nav.style.setProperty('--nav-highlight-width', `${width * scale}px`);
 };
 const setActiveNavLink = (activeLink) => {
   if (!activeLink) return;
@@ -284,6 +301,7 @@ const setActiveNavLink = (activeLink) => {
 const isAtPageBottom = () =>
   Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
 const updateActiveNavLink = () => {
+  if (requestedNavLink) return;
   if (!pageSections.length) return;
   if (isAtPageBottom() && aboutLink) {
     setActiveNavLink(aboutLink);
@@ -298,7 +316,12 @@ const updateActiveNavLink = () => {
   if (matchingLink) setActiveNavLink(matchingLink);
 };
 
-window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+window.addEventListener('scroll', () => {
+  if (requestedNavLink) {
+    window.clearTimeout(navSettleTimer);
+    navSettleTimer = window.setTimeout(releaseNavSelection, 180);
+  } else updateActiveNavLink();
+}, { passive: true });
 window.addEventListener('resize', updateActiveNavLink);
 updateActiveNavLink();
 if (document.fonts?.ready) document.fonts.ready.then(updateActiveNavLink);
