@@ -118,10 +118,13 @@ if (presentationViewport) {
   const jumpToCard = (card) => {
     if (!card) return;
     const previousSnap = presentationViewport.style.scrollSnapType;
+    const previousBehavior = presentationViewport.style.scrollBehavior;
     presentationViewport.style.scrollSnapType = 'none';
+    presentationViewport.style.scrollBehavior = 'auto';
     presentationViewport.scrollLeft = getCardPosition(card);
     requestAnimationFrame(() => {
       presentationViewport.style.scrollSnapType = previousSnap;
+      presentationViewport.style.scrollBehavior = previousBehavior;
     });
   };
 
