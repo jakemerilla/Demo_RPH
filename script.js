@@ -83,23 +83,25 @@ if (presentationViewport) {
   const nextPresentationButton = document.querySelector('[data-presentation-next]');
 
   const updatePresentationControls = () => {
-    const maxScroll = Math.max(0, presentationViewport.scrollHeight - presentationViewport.clientHeight);
-    if (previousPresentationButton) previousPresentationButton.disabled = presentationViewport.scrollTop <= 1;
-    if (nextPresentationButton) nextPresentationButton.disabled = presentationViewport.scrollTop >= maxScroll - 1;
+    const maxScroll = Math.max(0, presentationViewport.scrollWidth - presentationViewport.clientWidth);
+    if (previousPresentationButton) previousPresentationButton.disabled = presentationViewport.scrollLeft <= 1;
+    if (nextPresentationButton) nextPresentationButton.disabled = presentationViewport.scrollLeft >= maxScroll - 1;
   };
 
   const movePresentationCarousel = (direction) => {
-    const viewportTop = presentationViewport.getBoundingClientRect().top + presentationViewport.clientTop;
-    const cardPositions = presentationCards.map((card) =>
-      card.getBoundingClientRect().top - viewportTop + presentationViewport.scrollTop
-    );
+    const viewportLeft = presentationViewport.getBoundingClientRect().left + presentationViewport.clientLeft;
+    const cardPositions = presentationCards.map((card) => {
+      const cardRect = card.getBoundingClientRect();
+      const cardLeft = cardRect.left - viewportLeft + presentationViewport.scrollLeft;
+      return cardLeft - (presentationViewport.clientWidth - cardRect.width) / 2;
+    });
     const currentIndex = cardPositions.reduce((closest, position, index) =>
-      Math.abs(position - presentationViewport.scrollTop) < Math.abs(cardPositions[closest] - presentationViewport.scrollTop)
+      Math.abs(position - presentationViewport.scrollLeft) < Math.abs(cardPositions[closest] - presentationViewport.scrollLeft)
         ? index
         : closest, 0);
     const targetIndex = Math.min(presentationCards.length - 1, Math.max(0, currentIndex + direction));
     presentationViewport.scrollBy({
-      top: cardPositions[targetIndex] - presentationViewport.scrollTop,
+      left: cardPositions[targetIndex] - presentationViewport.scrollLeft,
       behavior: reduceMotion ? 'auto' : 'smooth'
     });
   };
@@ -109,10 +111,10 @@ if (presentationViewport) {
   presentationViewport.addEventListener('scroll', () => requestAnimationFrame(updatePresentationControls), { passive: true });
   presentationViewport.addEventListener('keydown', (event) => {
     if (!presentationViewport.contains(event.target)) return;
-    if (event.key === 'ArrowUp') {
+    if (event.key === 'ArrowLeft') {
       event.preventDefault();
       movePresentationCarousel(-1);
-    } else if (event.key === 'ArrowDown') {
+    } else if (event.key === 'ArrowRight') {
       event.preventDefault();
       movePresentationCarousel(1);
     }
