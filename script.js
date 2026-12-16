@@ -78,8 +78,7 @@ if ('IntersectionObserver' in window && !reduceMotion) {
 
 const presentationViewport = document.querySelector('.presentation-carousel-viewport');
 if (presentationViewport) {
-  const presentationTrack = presentationViewport.querySelector('.presentation-card-grid');
-  const presentationCards = [...presentationTrack.querySelectorAll('.presentation-preview-card')];
+  const presentationCards = [...presentationViewport.querySelectorAll('.presentation-preview-card')];
   const previousPresentationButton = document.querySelector('[data-presentation-prev]');
   const nextPresentationButton = document.querySelector('[data-presentation-next]');
 
@@ -90,10 +89,17 @@ if (presentationViewport) {
   };
 
   const movePresentationCarousel = (direction) => {
-    const cardHeight = presentationCards[0]?.getBoundingClientRect().height || 240;
-    const gap = Number.parseFloat(getComputedStyle(presentationTrack).rowGap) || 16;
+    const viewportTop = presentationViewport.getBoundingClientRect().top + presentationViewport.clientTop;
+    const cardPositions = presentationCards.map((card) =>
+      card.getBoundingClientRect().top - viewportTop + presentationViewport.scrollTop
+    );
+    const currentIndex = cardPositions.reduce((closest, position, index) =>
+      Math.abs(position - presentationViewport.scrollTop) < Math.abs(cardPositions[closest] - presentationViewport.scrollTop)
+        ? index
+        : closest, 0);
+    const targetIndex = Math.min(presentationCards.length - 1, Math.max(0, currentIndex + direction));
     presentationViewport.scrollBy({
-      top: direction * (cardHeight + gap),
+      top: cardPositions[targetIndex] - presentationViewport.scrollTop,
       behavior: reduceMotion ? 'auto' : 'smooth'
     });
   };
@@ -102,7 +108,7 @@ if (presentationViewport) {
   nextPresentationButton?.addEventListener('click', () => movePresentationCarousel(1));
   presentationViewport.addEventListener('scroll', () => requestAnimationFrame(updatePresentationControls), { passive: true });
   presentationViewport.addEventListener('keydown', (event) => {
-    if (event.target !== presentationViewport) return;
+    if (!presentationViewport.contains(event.target)) return;
     if (event.key === 'ArrowUp') {
       event.preventDefault();
       movePresentationCarousel(-1);

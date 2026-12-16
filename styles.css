@@ -93,13 +93,13 @@ h1 em, h2 em { font-weight: 400; }
 .presentation-carousel-button { display: grid; place-items: center; width: 2.65rem; aspect-ratio: 1; border: 1px solid rgb(243 203 99 / 50%); border-radius: 50%; color: var(--cream); background: rgb(59 36 20 / 80%); font: 1.1rem var(--sans); cursor: pointer; transition: background .2s ease, transform .2s ease, opacity .2s ease; }
 .presentation-carousel-button:hover:not(:disabled) { transform: translateY(-2px); background: var(--brown); }
 .presentation-carousel-button:disabled { opacity: .38; cursor: not-allowed; }
-.presentation-carousel-viewport { max-height: min(72svh, 54rem); overflow-x: hidden; overflow-y: auto; padding: .75rem .5rem 1.5rem .25rem; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgb(243 203 99 / 65%) rgb(59 36 20 / 35%); overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+.presentation-carousel-viewport { max-height: min(72svh, 44rem); overflow-x: hidden; overflow-y: auto; padding: .75rem .5rem 1.5rem .25rem; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgb(243 203 99 / 65%) rgb(59 36 20 / 35%); overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch; }
 .presentation-carousel-viewport::-webkit-scrollbar { width: .4rem; }
 .presentation-carousel-viewport::-webkit-scrollbar-track { background: rgb(59 36 20 / 35%); border-radius: 999px; }
 .presentation-carousel-viewport::-webkit-scrollbar-thumb { background: rgb(243 203 99 / 65%); border-radius: 999px; }
 .presentation-carousel-viewport:focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
-.presentation-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: clamp(1rem, 2.4vw, 2rem); width: 100%; }
-.presentation-preview-card { display: block; width: 100%; max-width: 22rem; justify-self: center; overflow: hidden; border-radius: 1.15rem; color: #24201c; background: #f1f0f0; box-shadow: 0 22px 55px rgb(0 0 0 / 32%); transition: transform .25s ease, box-shadow .25s ease; scroll-snap-align: start; scroll-snap-stop: always; }
+.presentation-card-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: center; gap: clamp(1rem, 2.4vw, 2rem); width: 100%; }
+.presentation-preview-card { display: block; width: min(100%, 52rem); max-width: 52rem; justify-self: center; overflow: hidden; border-radius: 1.15rem; color: #24201c; background: #f1f0f0; box-shadow: 0 22px 55px rgb(0 0 0 / 32%); transition: transform .25s ease, box-shadow .25s ease; scroll-snap-align: start; scroll-snap-stop: always; }
 .presentation-preview-card:hover, .presentation-preview-card:focus-visible { transform: translateY(-6px); box-shadow: 0 30px 65px rgb(0 0 0 / 42%), 0 0 0 2px var(--honey); }
 .presentation-preview-card:focus-visible { outline: 2px solid var(--honey); outline-offset: 4px; }
 .presentation-preview-visual { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--brown); }
@@ -318,7 +318,6 @@ h1 em, h2 em { font-weight: 400; }
   .hero h1 { font-size: clamp(3rem, 5.8vw, 4.25rem); }
 }
 @media (max-width: 1050px) {
-  .presentation-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .frame-grid { height: clamp(370px, 54vw, 540px); }
   .essay-layout { gap: 3rem; }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
