@@ -76,6 +76,45 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
 
+const presentationViewport = document.querySelector('.presentation-carousel-viewport');
+if (presentationViewport) {
+  const presentationTrack = presentationViewport.querySelector('.presentation-card-grid');
+  const presentationCards = [...presentationTrack.querySelectorAll('.presentation-preview-card')];
+  const previousPresentationButton = document.querySelector('[data-presentation-prev]');
+  const nextPresentationButton = document.querySelector('[data-presentation-next]');
+
+  const updatePresentationControls = () => {
+    const maxScroll = Math.max(0, presentationViewport.scrollWidth - presentationViewport.clientWidth);
+    if (previousPresentationButton) previousPresentationButton.disabled = presentationViewport.scrollLeft <= 1;
+    if (nextPresentationButton) nextPresentationButton.disabled = presentationViewport.scrollLeft >= maxScroll - 1;
+  };
+
+  const movePresentationCarousel = (direction) => {
+    const cardWidth = presentationCards[0]?.getBoundingClientRect().width || 300;
+    const gap = Number.parseFloat(getComputedStyle(presentationTrack).columnGap) || 16;
+    presentationViewport.scrollBy({
+      left: direction * (cardWidth + gap),
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+  };
+
+  previousPresentationButton?.addEventListener('click', () => movePresentationCarousel(-1));
+  nextPresentationButton?.addEventListener('click', () => movePresentationCarousel(1));
+  presentationViewport.addEventListener('scroll', () => requestAnimationFrame(updatePresentationControls), { passive: true });
+  presentationViewport.addEventListener('keydown', (event) => {
+    if (event.target !== presentationViewport) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      movePresentationCarousel(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      movePresentationCarousel(1);
+    }
+  });
+  window.addEventListener('resize', updatePresentationControls);
+  requestAnimationFrame(updatePresentationControls);
+}
+
 const pageSections = [...document.querySelectorAll('main section[id], #about[id]')];
 const aboutLink = navLinks.find((link) => link.hash === '#about');
 const moveNavHighlight = (link) => {

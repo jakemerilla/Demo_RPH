@@ -206,7 +206,15 @@
             <h2 id="presentation-title">Class Presentations</h2>
             <p>Choose a preview card to open its presentation in Canva.</p>
           </div>
-          <div class="presentation-card-grid">
+          <div class="presentation-carousel-toolbar">
+            <span class="presentation-carousel-hint">Swipe, scroll, or use the arrows</span>
+            <div class="presentation-carousel-controls" role="group" aria-label="Presentation carousel controls">
+              <button class="presentation-carousel-button" type="button" data-presentation-prev aria-label="Previous presentations" disabled>←</button>
+              <button class="presentation-carousel-button" type="button" data-presentation-next aria-label="Next presentations">→</button>
+            </div>
+          </div>
+          <div class="presentation-carousel-viewport" id="presentation-carousel" role="region" aria-roledescription="carousel" aria-label="Class presentation cards" tabindex="0">
+            <div class="presentation-card-grid">
             <a class="presentation-preview-card reveal" href="https://www.canva.com/design/DAHVWiDo5Lw/rT3vmTagbojoLeUXh2uYiw/edit" target="_blank" rel="noopener noreferrer" aria-label="Open G3 - Independence presentation in Canva">
               <span class="presentation-preview-visual">
                 <img src="assets/topic-previews/presentation-01-cover.png" loading="lazy" decoding="async" alt="Cover slide for The Act of Proclamation of Independence of the Filipino People">
@@ -265,13 +273,13 @@
                 <span class="presentation-preview-link">View presentation in Canva <span aria-hidden="true">↗</span></span>
               </span>
             </a>
-            <a class="presentation-preview-card reveal" href="https://canva.link/rkk5lhf2csbkvm7" target="_blank" rel="noopener noreferrer" aria-label="Open Group 1: The Rizal Retraction Controversy in Canva">
+            <a class="presentation-preview-card reveal" href="https://canva.link/rkk5lhf2csbkvm7" target="_blank" rel="noopener noreferrer" aria-label="Open Group 1: Historical and Authorial Context — The Roots and Mind Behind the Kartilya in Canva">
               <span class="presentation-preview-visual">
-                <img src="assets/presentation-background.jpg" loading="lazy" decoding="async" alt="Philippine-inspired patterned background for the Group 1 presentation">
+                <img src="assets/presentation-background.jpg" loading="lazy" decoding="async" alt="Cover background for Group 1: Historical and Authorial Context">
                 <span class="presentation-preview-shade" aria-hidden="true"></span>
                 <span class="presentation-preview-overlay">
-                  <span class="presentation-preview-tag">Group 1</span>
-                  <strong>The Rizal Retraction Controversy</strong>
+                  <span class="presentation-preview-tag">Group 1: Historical &amp; Authorial Context</span>
+                  <strong>Main Theme: The Roots and Mind Behind the Kartilya</strong>
                 </span>
               </span>
               <span class="presentation-preview-details">
@@ -331,6 +339,7 @@
                 <span class="presentation-preview-link">View presentation in Canva <span aria-hidden="true">↗</span></span>
               </span>
             </a>
+            </div>
           </div>
         </div>
       </div>
