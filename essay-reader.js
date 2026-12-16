@@ -25,47 +25,94 @@ function renderText(text, essay) {
   readerBody.replaceChildren();
   const cleanText = window.RPH_CLEAN_ESSAY_TEXT ? window.RPH_CLEAN_ESSAY_TEXT(text, essay) : (text || '');
   const paragraphs = cleanText.split(/\n\s*\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
-  const typewriter = essay?.id === 'magana-krisse-angel'
-    && !isPdfRender
-    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const typewriter = !isPdfRender && !motionPreference.matches && 'IntersectionObserver' in window;
   const blocks = [];
   paragraphs.forEach((paragraph) => {
     const block = document.createElement('p');
     const formattedParagraph = paragraph.replace(/\s*\n\s*/g, ' ');
-    blocks.push({ block, text: formattedParagraph });
-    if (!typewriter) block.textContent = formattedParagraph;
+    const fullText = document.createElement('span');
+    fullText.className = 'typewriter-full-text';
+    fullText.textContent = formattedParagraph;
+    block.append(fullText);
+    blocks.push({ block, text: formattedParagraph, done: false });
     readerBody.append(block);
   });
   readerBody.hidden = paragraphs.length === 0;
   readerPrompt.hidden = paragraphs.length > 0;
 
-  if (typewriter && blocks.length) {
-    readerBody.setAttribute('aria-busy', 'true');
-    const typeParagraph = (paragraphIndex) => {
-      if (paragraphIndex >= blocks.length) {
-        readerBody.removeAttribute('aria-busy');
-        return;
-      }
-      const { block, text: fullText } = blocks[paragraphIndex];
-      const characters = Array.from(fullText);
-      let position = 0;
-      block.setAttribute('aria-label', fullText);
-      block.classList.add('is-typing');
-      const typeChunk = () => {
-        position = Math.min(position + 4, characters.length);
-        block.textContent = characters.slice(0, position).join('');
-        if (position < characters.length) {
-          window.setTimeout(typeChunk, 12);
-          return;
+  if (!typewriter || !blocks.length) return;
+
+  const skipButton = document.querySelector('#essay-typewriter-skip');
+  const visible = new Set();
+  let current = null;
+  let animationFrame = 0;
+  const finishBlock = (item) => {
+    item.done = true;
+    item.block.querySelector('.typewriter-text')?.remove();
+    item.block.classList.remove('typewriter-pending', 'is-typing');
+  };
+  const finishAll = () => {
+    window.cancelAnimationFrame(animationFrame);
+    observer.disconnect();
+    blocks.forEach(finishBlock);
+    current = null;
+    skipButton.hidden = true;
+  };
+  const playNext = () => {
+    if (current) return;
+    const next = blocks.find((item) => !item.done && visible.has(item.block));
+    if (!next) {
+      if (blocks.every((item) => item.done)) finishAll();
+      return;
+    }
+    current = next;
+    const typedText = document.createElement('span');
+    typedText.className = 'typewriter-text';
+    typedText.setAttribute('aria-hidden', 'true');
+    next.block.append(typedText);
+    next.block.classList.add('is-typing');
+    const characters = Array.from(next.text);
+    const duration = Math.min(2400, Math.max(650, characters.length * 5));
+    const start = performance.now();
+    let lastUpdate = 0;
+    const tick = (time) => {
+      const progress = Math.min(1, (time - start) / duration);
+      if (progress === 1) {
+        finishBlock(next);
+        current = null;
+        playNext();
+      } else {
+        if (time - lastUpdate >= 32) {
+          typedText.textContent = characters.slice(0, Math.floor(characters.length * progress)).join('');
+          lastUpdate = time;
         }
-        block.classList.remove('is-typing');
-        block.removeAttribute('aria-label');
-        window.setTimeout(() => typeParagraph(paragraphIndex + 1), 120);
-      };
-      typeChunk();
+        animationFrame = window.requestAnimationFrame(tick);
+      }
     };
-    typeParagraph(0);
-  }
+    animationFrame = window.requestAnimationFrame(tick);
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    if (current && !visible.has(current.block)) {
+      window.cancelAnimationFrame(animationFrame);
+      finishBlock(current);
+      current = null;
+    }
+    playNext();
+  }, { threshold: 0 });
+
+  blocks.forEach(({ block }) => {
+    block.classList.add('typewriter-pending');
+    observer.observe(block);
+  });
+  skipButton.hidden = false;
+  skipButton.addEventListener('click', finishAll, { once: true });
+  window.addEventListener('beforeprint', finishAll, { once: true });
+  motionPreference.addEventListener?.('change', (event) => { if (event.matches) finishAll(); });
 }
 
 if (selectedEssay) {
