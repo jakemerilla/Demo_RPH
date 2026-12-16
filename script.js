@@ -1,3 +1,17 @@
+const initialNavigation = performance.getEntriesByType('navigation')[0];
+const initialHash = window.location.hash;
+
+if ((!initialHash || initialHash === '#home') && initialNavigation?.type !== 'back_forward') {
+  const previousScrollRestoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  const resetHomeScroll = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  requestAnimationFrame(resetHomeScroll);
+  window.addEventListener('pageshow', () => {
+    resetHomeScroll();
+    history.scrollRestoration = previousScrollRestoration;
+  }, { once: true });
+}
+
 window.RPH_CLEAN_ESSAY_TEXT = (text, essay = {}) => {
   const normalize = (value) => String(value || '')
     .normalize('NFD')
