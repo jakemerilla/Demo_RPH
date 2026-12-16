@@ -59,21 +59,30 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const revealItems = document.querySelectorAll('.reveal');
+const fadeInItems = document.querySelectorAll('.fade-in');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const showFadeIn = (element) => {
+  const finishFadeIn = (event) => {
+    if (event.target !== element || event.animationName !== 'fade-in-motion') return;
+    element.classList.add('fade-in-done');
+    element.removeEventListener('animationend', finishFadeIn);
+  };
+  element.addEventListener('animationend', finishFadeIn);
+  element.classList.add('show');
+};
 
 if ('IntersectionObserver' in window && !reduceMotion) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+  const fadeInObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
+      showFadeIn(entry.target);
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  }, { threshold: 0.05 });
 
-  revealItems.forEach((item) => revealObserver.observe(item));
+  fadeInItems.forEach((element) => fadeInObserver.observe(element));
 } else {
-  revealItems.forEach((item) => item.classList.add('is-visible'));
+  fadeInItems.forEach((element) => element.classList.add('show', 'fade-in-done'));
 }
 
 const presentationViewport = document.querySelector('.presentation-carousel-viewport');
@@ -86,8 +95,8 @@ if (presentationViewport) {
   if (presentationCards.length > 1) {
     const makeLoopClone = (card) => {
       const clone = card.cloneNode(true);
-      clone.classList.remove('reveal');
-      clone.classList.add('is-visible', 'presentation-carousel-clone');
+      clone.classList.remove('fade-in');
+      clone.classList.add('presentation-carousel-clone');
       clone.setAttribute('aria-hidden', 'true');
       clone.setAttribute('tabindex', '-1');
       clone.inert = true;

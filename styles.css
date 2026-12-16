@@ -282,22 +282,27 @@ h1 em, h2 em { font-weight: 400; }
 .site-footer p span { color: #a99270; font: 400 .58rem var(--sans); letter-spacing: .04em; }
 .footer-year { color: #a99270; font-size: .55rem; letter-spacing: .11em; text-transform: uppercase; }
 
-.reveal { opacity: 1; transform: translateY(10px); transition: transform .45s cubic-bezier(.2,.65,.3,1); }
-.reveal.is-visible { transform: translateY(0); }
-.presentation-preview-card.reveal { transition: transform .45s cubic-bezier(.2,.65,.3,1), box-shadow .25s ease; }
-.presentation-preview-card.reveal:hover, .presentation-preview-card.reveal:focus-visible { transform: translateY(-6px); }
-.presentation-intro.reveal { transition-delay: 0s; }
-.presentation-card-grid .presentation-preview-card:nth-child(1) { transition-delay: .08s; }
-.presentation-card-grid .presentation-preview-card:nth-child(2) { transition-delay: .16s; }
-.presentation-card-grid .presentation-preview-card:nth-child(3) { transition-delay: .24s; }
+.fade-in { opacity: 0; transform: translateY(75px); }
+.fade-in.show { animation: fade-in-motion 250ms ease forwards; animation-timing-function: ease !important; }
+.fade-in.show.fade-in-done { animation: none; opacity: 1; transform: translateY(0); }
+@keyframes fade-in-motion {
+  0% { opacity: 0; transform: translateY(75px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.presentation-preview-card.fade-in { transition: transform .45s cubic-bezier(.2,.65,.3,1), box-shadow .25s ease; }
+.presentation-preview-card.fade-in:hover, .presentation-preview-card.fade-in:focus-visible { transform: translateY(-6px); }
+.presentation-intro.fade-in { animation-delay: 0s; }
+.presentation-card-grid .presentation-preview-card:nth-child(1) { animation-delay: .08s; }
+.presentation-card-grid .presentation-preview-card:nth-child(2) { animation-delay: .16s; }
+.presentation-card-grid .presentation-preview-card:nth-child(3) { animation-delay: .24s; }
 @media (prefers-reduced-motion: reduce) {
   .presentation-carousel-viewport { scroll-behavior: auto; }
   .presentation-carousel-button { transition: none; }
 }
-.essay-cover-label.reveal { transition-delay: .04s; }
-.essay-cover-main h2.reveal { transition-delay: .12s; }
-.essay-cover-photo.reveal { transition-delay: .2s; }
-.essay-cover-students.reveal { transition-delay: .28s; }
+.essay-cover-label.fade-in { animation-delay: .04s; }
+.essay-cover-main h2.fade-in { animation-delay: .12s; }
+.essay-cover-photo.fade-in { animation-delay: .2s; }
+.essay-cover-students.fade-in { animation-delay: .28s; }
 .frame-grid .frame:nth-child(2), .overview-card:nth-child(2), .team-card:nth-child(2) { transition-delay: .08s; }
 .frame-grid .frame:nth-child(3), .overview-card:nth-child(3), .team-card:nth-child(3) { transition-delay: .15s; }
 .team-card:nth-child(4) { transition-delay: .22s; }
@@ -408,12 +413,10 @@ h1 em, h2 em { font-weight: 400; }
 .team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1.2rem, 2.5vw, 2rem) clamp(.8rem, 2vw, 1.6rem); padding: clamp(1.5rem, 4vw, 3rem); }
 .team-card { min-width: 0; padding: 0; border: 0; background: transparent; box-shadow: none; transition: none; }
 .team-card:hover { transform: none; background: transparent; }
-.team-card.reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.65,.3,1); }
-.team-card.reveal.is-visible { opacity: 1; transform: translateY(0); }
-.team-card.reveal:nth-child(2) { transition-delay: .08s; }
-.team-card.reveal:nth-child(3) { transition-delay: .16s; }
-.team-card.reveal:nth-child(4) { transition-delay: .24s; }
-.team-card.reveal:nth-child(5) { transition-delay: .32s; }
+.team-card.fade-in:nth-child(2) { animation-delay: .08s; }
+.team-card.fade-in:nth-child(3) { animation-delay: .16s; }
+.team-card.fade-in:nth-child(4) { animation-delay: .24s; }
+.team-card.fade-in:nth-child(5) { animation-delay: .32s; }
 .student-tile-link { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .75rem; color: #fff0cf; text-decoration: none; }
 .portrait { width: min(100%, 13rem); max-width: 13rem; aspect-ratio: 1 / 1.05; margin: 0 auto; overflow: hidden; background: transparent; }
 .portrait-photo { top: 50%; left: 50%; width: 66%; height: 68%; transform: translate(-50%, -50%); object-fit: cover; object-position: center; opacity: 1; }
@@ -560,7 +563,7 @@ h1 em, h2 em { font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .reveal { opacity: 1; transform: none; transition-delay: 0s !important; }
+  .fade-in, .fade-in.show { opacity: 1; transform: none; animation: none !important; animation-delay: 0s !important; transition-delay: 0s !important; }
 }
 
 /* Student essay page, based on the supplied card reference */
