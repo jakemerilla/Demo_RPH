@@ -517,7 +517,6 @@ h1 em, h2 em { font-weight: 400; }
 .footer-instructor > img { width: clamp(4rem, 5vw, 5.25rem); height: clamp(4rem, 5vw, 5.25rem); flex: 0 0 auto; object-fit: cover; object-position: center; border: 2px solid var(--honey); border-radius: 50%; }
 .footer-instructor h2 { margin: 0 0 .3rem; color: var(--honey); font: 700 .65rem var(--sans); letter-spacing: .1em; text-transform: uppercase; }
 .footer-instructor h3 { margin: 0 0 .25rem; color: var(--cream); font: 700 clamp(.9rem, 1vw, 1.05rem)/1.25 var(--serif); }
-.footer-instructor p { color: #ddcaaa; font: 400 .68rem/1.4 var(--sans); }
 .footer-production-team { min-width: 0; }
 .footer-production-team h2 { margin: 0 0 .35rem; color: var(--honey); font: 700 .7rem var(--sans); text-transform: uppercase; letter-spacing: .12em; }
 .footer-production-team p { margin: 0 0 .55rem; color: #ddcaaa; font: 400 .68rem/1.4 var(--sans); }
