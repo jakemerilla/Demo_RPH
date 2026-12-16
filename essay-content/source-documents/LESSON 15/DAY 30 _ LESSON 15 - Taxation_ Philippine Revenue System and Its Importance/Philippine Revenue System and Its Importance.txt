@@ -1,0 +1,147 @@
+Introduction
+
+-The Philippine Revenue System is one of the key parts of the Philippine economy. Not only does it collect taxes from individuals or businesses, it also used its tax collected to provide public services to the country.
+
+Major Laws that support the Revenue System
+
+1. 1987 Philippine Constitution Article VI, Section 28
+
+2. Republic Act No.8424- National Internal Revenu Code of 1997
+
+3. Republic Act No.7160-Local Government Code of 1991
+
+4. Republic Act No. 10963-(Tax Reform for Acceleration and Inclusion)TRAIN Law of 2017
+
+5.Republic Act No. 11534- (Corporate Recovery and Tax Incentives for Enterprises) CREATE Act of 2021
+
+6. Republic Act No. 11976-Ease of Paying Taxes Act of 2024
+
+7. Republic Act No. 12066-(Corporate Recovery and Tax Incentives for Enterprises to Maximize Opportunities for Reinvigorating the Economy) CREATE MORE Act of 2024
+
+KEY GOVERNMENT AGENCIES INVOLVED IN THE PHILIPPINE REVENUE SYSTEM
+
+Various government agencies work together to maintain the Philippine Revenue System. Their responsibilities cover the entire process of managing government finances, from collecting taxes and other forms of revenue to allocating, spending, and auditing public funds. Each agency plays a specific role in ensuring that government revenue is properly collected, managed, and utilized to support public services and national development.
+
+The Department of Finance (DOF) is responsible for formulating fiscal policies and overseeing government revenue operations.
+
+Under its supervision are the Bureau of Internal Revenue (BIR), which collects national internal revenue taxes, and the Bureau of Customs (BOC), which collects customs duties and taxes on imported goods.
+
+The Bureau of Local Government Finance (BLGF) assists local government units in managing their financial resources and improving local revenue collection.
+
+Meanwhile, the Bureau of the Treasury (BTr) manages government cash resources and public debt. Other agencies also contribute to the system.
+
+The Department of Budget and Management (DBM) oversees the national budget.
+
+while the Commission on Audit (COA) examines the use of government funds to ensure accountability.
+
+Together, these agencies help ensure that government revenue is properly collected, managed, and used to support public services and national development.
+
+Trivia: Did you know that the Philippines has one of the highest tax rates in Southeast Asia? Our tax system is one of the least friendly to taxpayers in the region.
+
+Here are 10 major type of Taxes and its importance or contribution to the Revenue System.
+
+1. Individual Income Tax
+
+- A tax imposed on the income earned by individuals, such as salaries, wages, and income from business or professional activities.
+
+Its importance to the system
+
+-It provides government funds for public services such as education, healthcare, infrastructure, and social welfare. It also helps promote fairness through progressive tax rates, where higher taxable income is generally taxed at higher rates.
+
+2. Corporate Income Tax
+
+-Philippine corporations are taxed on their worldwide income. In contrast, non-resident corporations are subject to tax only on income derived from sources within the Philippines.
+
+Its importance
+
+-It allows the Government to collect taxes to Corporation working inside the country which help funds the government programs as well as the country development.
+
+3. Value-Added Tax (VAT)
+
+-is a consumption tax placed on sellers engaged in trade or business in the Philippines. VAT applies to the seller's products and services during the manufacturing or retail process.
+
+Its Importance
+
+-It generates revenue from economic activities and consumer spending.
+
+4. Percentage Tax
+
+-Percentage Taxes (OPT) are business taxes imposed on certain persons or entities not subject to VAT, or engaged in industries specifically covered by the National Internal Revenue Code (NIRC)
+
+Its importance
+
+- It ensured that non VAT businesses and covered transactions contribute to the Revenue system
+
+5. Excise Tax
+
+-is an indirect tax imposed on specific goods manufactured or produced in the Philippines for domestic sale or consumption, and on specific goods imported into the country.
+
+Its Importance
+
+-Generate Revenue while discouraging excessive use or consumption of the product that may harm the health of the people.
+
+6. Estate Tax
+
+-The Estate Tax is a tax on your right to transfer property at your death.
+
+Its importance
+
+-Generates revenue from the transfer of wealth and help ensures that the inherited wealth is subjected to taxation.
+
+7. Donor's Tax
+
+-is a tax on a donation or gift, and is imposed on the gratuitous transfer of property between two or more persons who are living at the time of the transfer.
+
+Its importance
+
+-Ensures that transfer of wealth during a persons lifetime is subjected to taxation.
+
+8. Documentary Stamp Tax
+
+-is a tax on documents, instruments, loan agreements and papers evidencing the acceptance, assignment, sale or transfer of an obligation, rights, or property incident thereto.
+
+Its Importance
+
+-Generates Revenue for certain legal and financial transaction and documents.
+
+9. Customs Duties
+
+-Customs duties refer to taxes levied on goods transported across international borders, while import taxes are fees applied to imported goods based on their value and other attributes
+
+Its importance
+
+-Generates revenue, protect local industry and helps regulate international trade.
+
+10. Real Property Tax
+
+-Real Property Tax (RPT) is a local tax imposed on all real estate properties within the jurisdiction of a Local Government Unit (LGU) in the Philippines. This tax applies regardless of whether the property is in use or vacant.
+
+Its importance
+
+-It is used as a source of income for LGUs to fund essential public services such as infrastructure, health, education,and local governance
+
+WHY IT IS IMPORTANT TO PAY TAXES
+
+-Taxes are the lifeblood of government. These are used to finance basic services such as education and health care. Long story short, Its what’s keeping the government running.
+
+REFERENCES
+
+1. https://www.bir.gov.ph/tax-code?q=Individual%20Income%20Tax
+
+2. https://taxcode.ph/how-income-tax-works-philippines/
+
+3. https://philippines.acclime.com/guides/corporate-income-tax/#part1
+
+4. https://ahcaccounting.com/compliance-services/tax/value-added-tax/
+
+5. https://cloudcfo.ph/resources/ph-taxes/percentage-tax
+
+6. https://taxcalculator.com.ph/tax-types/excise-tax-philippines
+
+7. https://www.grantthornton.com.ph/insights/articles-and-updates1/lets-talk-tax/estate-tax-a-duty-you-cant-escape/
+
+8. https://www.bir.gov.ph/tax-info-details
+
+9.https://www.dhl.com/discover/en-ph/ship-with-dhl/start-shipping/custom-tax-and-import-duties-in-philippines
+
+10.https://emerhub.com/philippines/guide-to-real-property-tax-in-the-philippines/ 11.https://www.moneymax.ph/personal-finance/blog/tax-in-the-philippines

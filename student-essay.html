@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b2414">
+  <meta name="description" content="Student writing from the Readings in the Philippine History project.">
+  <title>Student Essay | Readings in the Philippine History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="essay-library.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="assets/card-thumbnails.js" defer></script>
+  <script src="essay-reader.js" defer></script>
+</head>
+<body class="paper-page essay-reader-page">
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="Readings in the Philippine History home"><img class="brand-logo" src="assets/brand-logo.png" alt="Readings in the Philippine History"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html#home">Home</a>
+      <a class="nav-link" href="index.html#reflective-essay">Reflective Essay</a>
+      <a class="nav-link" href="index.html#course-outline">Course Outline</a>
+      <a class="nav-link" href="index.html#team">Students</a>
+      <a class="nav-link" href="index.html#about">About Us</a>
+    </nav>
+  </header>
+  <main class="essay-reader-shell">
+    <a class="essay-reader-back" href="index.html#reflective-essay">← Back to the lesson</a>
+    <article class="essay-reader-card" id="essay-reader" aria-live="polite">
+      <header class="essay-reader-heading">
+        <div>
+          <p class="essay-reader-kicker">Readings in the Philippine History</p>
+          <p class="essay-reader-kind" id="essay-reader-kind">Student essay</p>
+          <h1 id="essay-reader-topic">Loading student text…</h1>
+          <p class="essay-reader-student" id="essay-reader-student"></p>
+        </div>
+        <img id="essay-reader-photo" src="" alt="" hidden>
+        <span class="essay-reader-initials" id="essay-reader-initials" hidden></span>
+      </header>
+      <div class="essay-reader-meta">
+        <span>Assigned lesson</span><p id="essay-reader-lesson"></p>
+      </div>
+      <div class="essay-reader-tools">
+        <a class="essay-card-download" id="essay-card-download" download>Download card PDF</a>
+        <span id="essay-download-status" role="status" aria-live="polite">Downloads the complete essay card as a PDF.</span>
+      </div>
+      <div class="essay-reader-body" id="essay-reader-body"></div>
+      <aside class="essay-reader-prompt" id="essay-reader-prompt" hidden>
+        <strong>Essay text not found for this student.</strong>
+        <p>Paste the approved essay into the named file below, then run <code>build-essay-library.ps1</code> from the website folder.</p>
+        <code id="essay-reader-file-path"></code>
+      </aside>
+    </article>
+  </main>
+</body>
+</html>
+
