@@ -92,10 +92,8 @@ h1 em, h2 em { font-weight: 400; }
 .presentation-carousel-button { display: grid; place-items: center; width: 2.65rem; aspect-ratio: 1; border: 1px solid rgb(243 203 99 / 50%); border-radius: 50%; color: var(--cream); background: rgb(59 36 20 / 80%); font: 1.1rem var(--sans); cursor: pointer; transition: background .2s ease, transform .2s ease, opacity .2s ease; }
 .presentation-carousel-button:hover:not(:disabled) { transform: translateY(-2px); background: var(--brown); }
 .presentation-carousel-button:disabled { opacity: .38; cursor: not-allowed; }
-.presentation-carousel-viewport { overflow-x: auto; overflow-y: hidden; padding: .75rem .25rem 1.5rem; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgb(243 203 99 / 65%) rgb(59 36 20 / 35%); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
-.presentation-carousel-viewport::-webkit-scrollbar { height: .4rem; }
-.presentation-carousel-viewport::-webkit-scrollbar-track { background: rgb(59 36 20 / 35%); border-radius: 999px; }
-.presentation-carousel-viewport::-webkit-scrollbar-thumb { background: rgb(243 203 99 / 65%); border-radius: 999px; }
+.presentation-carousel-viewport { overflow-x: auto; overflow-y: hidden; padding: .75rem .25rem 1.5rem; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.presentation-carousel-viewport::-webkit-scrollbar { display: none; }
 .presentation-carousel-viewport:focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
 .presentation-card-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: start; gap: clamp(.75rem, 2vw, 1.25rem); width: 100%; }
 .presentation-preview-card { display: block; width: min(calc(100% - 1.25rem), 64rem); max-width: 64rem; justify-self: center; overflow: hidden; border-radius: 0; color: #24201c; background: var(--brown); box-shadow: 0 22px 55px rgb(0 0 0 / 32%); transition: transform .25s ease, box-shadow .25s ease; scroll-snap-align: center; scroll-snap-stop: always; }
