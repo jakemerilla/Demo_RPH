@@ -37,6 +37,61 @@ window.RPH_CLEAN_ESSAY_TEXT = (text, essay = {}) => {
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.primary-nav');
 const navLinks = [...document.querySelectorAll('.nav-link')];
+const useTapPreviews = () => window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)').matches;
+
+// Touch screens have no persistent hover. Give previews a dismissible, keyboard
+// accessible surface with an explicit action instead.
+let tapPreview;
+let previewReturnFocus;
+function openTapPreview({ label, title, description, image, imageAlt, actionLabel, href, onAction }, trigger) {
+  if (!tapPreview) {
+    tapPreview = document.createElement('dialog');
+    tapPreview.className = 'tap-preview';
+    tapPreview.setAttribute('aria-labelledby', 'tap-preview-title');
+    tapPreview.innerHTML = `<div class="tap-preview-inner">
+      <button type="button" class="tap-preview-close" aria-label="Close preview">×</button>
+      <img class="tap-preview-image" alt="" hidden>
+      <p class="tap-preview-label"></p><h2 id="tap-preview-title"></h2>
+      <p class="tap-preview-description"></p>
+      <div class="tap-preview-actions">
+        <a class="tap-preview-action" hidden></a>
+        <button type="button" class="tap-preview-dismiss">Close preview</button>
+      </div>
+    </div>`;
+    document.body.append(tapPreview);
+    tapPreview.querySelectorAll('.tap-preview-close, .tap-preview-dismiss').forEach((button) => {
+      button.addEventListener('click', () => tapPreview.close());
+    });
+    const outsideDialog = (event) => {
+      const rect = tapPreview.getBoundingClientRect();
+      return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+    };
+    tapPreview.addEventListener('click', (event) => {
+      if (tapPreview.open && event.target === tapPreview && outsideDialog(event)) tapPreview.close();
+    });
+    tapPreview.addEventListener('close', () => {
+      previewReturnFocus?.focus({ preventScroll: true });
+      previewReturnFocus = null;
+    });
+  }
+  previewReturnFocus = trigger;
+  const imageElement = tapPreview.querySelector('.tap-preview-image');
+  imageElement.hidden = !image;
+  if (image) { imageElement.src = image; imageElement.alt = imageAlt || ''; }
+  tapPreview.querySelector('.tap-preview-label').textContent = label || '';
+  tapPreview.querySelector('#tap-preview-title').textContent = title || 'Preview';
+  tapPreview.querySelector('.tap-preview-description').textContent = description || '';
+  const action = tapPreview.querySelector('.tap-preview-action');
+  action.hidden = !actionLabel;
+  action.textContent = actionLabel || '';
+  if (href) action.href = href;
+  else action.removeAttribute('href');
+  action.onclick = (event) => {
+    if (onAction) { event.preventDefault(); tapPreview.close(); onAction(); }
+    else if (href) tapPreview.close();
+  };
+  tapPreview.showModal();
+}
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
@@ -50,6 +105,10 @@ menuButton.addEventListener('click', () => {
 
 navLinks.forEach((link) => {
   link.addEventListener('click', () => setMenu(false));
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 760 && menuButton.getAttribute('aria-expanded') === 'true') setMenu(false);
 });
 
 document.addEventListener('keydown', (event) => {
@@ -328,9 +387,9 @@ if (previewTriggers.length && archivePreview) {
   };
 
   previewTriggers.forEach((trigger) => {
-    trigger.addEventListener('pointerenter', () => showPreview(trigger));
+    trigger.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && !useTapPreviews()) showPreview(trigger); });
     trigger.addEventListener('pointerleave', hidePreview);
-    trigger.addEventListener('focus', () => showPreview(trigger));
+    trigger.addEventListener('focus', () => { if (!useTapPreviews()) showPreview(trigger); });
     trigger.addEventListener('blur', hidePreview);
   });
 }
@@ -419,10 +478,24 @@ if (teamPanel && teamCards.length) {
     workPreview.classList.add('is-visible');
     workPreview.setAttribute('aria-hidden', 'false');
   };
+  let studentPreviewTimer;
+  const cancelPendingPreview = () => {
+    window.clearTimeout(studentPreviewTimer);
+    studentPreviewTimer = undefined;
+  };
   const hideWorkPreview = () => {
+    cancelPendingPreview();
     workPreview.classList.remove('is-visible');
     workPreview.setAttribute('aria-hidden', 'true');
   };
+  document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest('.student-tile-link')) hideWorkPreview();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hideWorkPreview();
+  });
+  window.addEventListener('scroll', hideWorkPreview, { passive: true, capture: true });
+  window.addEventListener('blur', hideWorkPreview);
 
   const productionMembers = [...document.querySelectorAll('.footer-production-team li')];
   const getProductionStudentName = (member) => member?.dataset.studentName || member?.textContent.trim() || '';
@@ -441,7 +514,6 @@ if (teamPanel && teamCards.length) {
     });
     const isProductionMember = productionMemberships.length > 0;
     const productionRole = [...new Set(productionMemberships.map(getProductionRole))].join(' / ');
-    if (!record && !isProductionMember) return;
     const portrait = card.querySelector('.portrait-photo');
     const previewRecord = isProductionMember
       ? {
@@ -454,27 +526,48 @@ if (teamPanel && teamCards.length) {
           previewAlt: `Portrait of ${name}`,
           previewInitials: card.querySelector('.portrait-initials')?.textContent.trim() || ''
         }
-      : record;
-    const previewName = isProductionMember ? name : record.name;
+      : record || { topic: 'Student work', kind: 'Student', hasContent: false };
+    const previewName = isProductionMember ? name : record?.name || name;
     tile.tabIndex = 0;
+    if (tile.tagName !== 'A') tile.setAttribute('role', 'button');
+    tile.setAttribute('aria-haspopup', 'dialog');
     tile.setAttribute('aria-describedby', workPreview.id);
     tile.setAttribute('aria-label', isProductionMember
       ? `Preview ${name}, ${productionRole} team member`
-      : `Preview ${record.name}’s work: ${record.topic}`);
-    let previewTimer;
-    const cancelPendingPreview = () => {
-      window.clearTimeout(previewTimer);
-      previewTimer = undefined;
+      : `Preview ${previewName}’s work`);
+    const openStudentPreview = () => {
+      cancelPendingPreview();
+      hideWorkPreview();
+      const cleanText = record ? (window.RPH_CLEAN_ESSAY_TEXT?.(record.content, record) || record.content || '') : '';
+      const excerpt = cleanText.split(/\n\s*\n+/).map((part) => part.trim()).find((part) => part.length > 70);
+      openTapPreview({
+        label: name, title: previewRecord.topic,
+        description: isProductionMember ? `${productionRole} · ${previewRecord.content}`
+          : excerpt ? `${excerpt.slice(0, 240).trim()}${excerpt.length > 240 ? '…' : ''}` : 'A written preview is not available for this student yet.',
+        image: previewRecord.preview || portrait?.getAttribute('src'),
+        imageAlt: previewRecord.previewAlt || `Portrait of ${name}`,
+        actionLabel: record ? 'Read student work' : undefined,
+        href: record ? `student-essay.html?student=${encodeURIComponent(record.id)}` : undefined
+      }, tile);
     };
-    tile.addEventListener('mouseenter', () => {
-      cancelPendingPreview();
-      previewTimer = window.setTimeout(() => showWorkPreview(previewRecord, previewName), studentPreviewDelay);
+    tile.addEventListener('click', (event) => {
+      if (tile.tagName === 'A' && !useTapPreviews()) return;
+      event.preventDefault();
+      openStudentPreview();
     });
-    tile.addEventListener('mouseleave', () => {
-      cancelPendingPreview();
+    if (tile.tagName !== 'A') tile.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openStudentPreview(); }
+    });
+    tile.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || useTapPreviews() || previewReturnFocus) return;
+      hideWorkPreview();
+      studentPreviewTimer = window.setTimeout(() => showWorkPreview(previewRecord, previewName), studentPreviewDelay);
+    });
+    tile.addEventListener('pointerleave', () => {
       hideWorkPreview();
     });
     tile.addEventListener('focusin', () => {
+      if (useTapPreviews() || previewReturnFocus || !tile.matches(':focus-visible')) return;
       cancelPendingPreview();
       showWorkPreview(previewRecord, previewName);
     });
@@ -499,6 +592,23 @@ if (teamPanel && teamCards.length) {
     });
     const portrait = rosterCard?.querySelector('.portrait-photo');
     member.tabIndex = 0;
+    member.setAttribute('role', 'button');
+    member.setAttribute('aria-haspopup', 'dialog');
+    member.setAttribute('aria-label', `Preview ${name}, ${role}`);
+    const openMemberPreview = () => {
+      const essay = getEssayForStudent(studentName);
+      openTapPreview({
+        label: 'Production team', title: name,
+        description: `${role} · Contributed to the design and production of the project website.`,
+        image: portrait?.getAttribute('src'), imageAlt: `Portrait of ${name}`,
+        actionLabel: essay ? 'Read student work' : undefined,
+        href: essay ? `student-essay.html?student=${encodeURIComponent(essay.id)}` : undefined
+      }, member);
+    };
+    member.addEventListener('click', openMemberPreview);
+    member.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMemberPreview(); }
+    });
     const memberPreview = document.createElement('aside');
     memberPreview.className = 'production-member-preview';
     memberPreview.id = `production-preview-${normalizedName}-${index}`;
@@ -534,7 +644,25 @@ if (teamPanel && teamCards.length) {
 const essayTopicControls = [...document.querySelectorAll('.hero-outline-topic, .lesson-frame')];
 
 essayTopicControls.forEach((topicButton) => {
-  topicButton.addEventListener('click', () => {
+  let openingFromPreview = false;
+  topicButton.addEventListener('click', (event) => {
+    if (topicButton.classList.contains('lesson-frame') && useTapPreviews() && !openingFromPreview) {
+      event.preventDefault();
+      const photo = topicButton.querySelector('.frame-photo');
+      const people = topicButton.dataset.reflectionPeople?.split('|').filter(Boolean).join(' · ')
+        || topicButton.dataset.reflectionPerson;
+      openTapPreview({
+        label: 'Lesson preview', title: topicButton.dataset.reflectionTopic,
+        description: `Assigned to: ${people || 'Student writer'}`,
+        image: photo?.src, imageAlt: photo?.alt, actionLabel: 'Open reflective essay',
+        onAction: () => {
+          openingFromPreview = true;
+          topicButton.click();
+          openingFromPreview = false;
+        }
+      }, topicButton);
+      return;
+    }
     const { reflectionTopic, reflectionPerson, reflectionPhoto, reflectionInitials = '' } = topicButton.dataset;
     const essayRecord = essayAliases.get((reflectionPerson || '').toLowerCase());
     const readerHref = essayRecord ? `student-essay.html?student=${encodeURIComponent(essayRecord.id)}` : '#team';
